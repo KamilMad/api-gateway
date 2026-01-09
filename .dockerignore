@@ -1,0 +1,21 @@
+# Maven / Gradle build directories
+target/
+build/
+
+# IDE and editor files
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Git files
+.git
+.gitignore
+
+# Logs and temp files
+*.log
+tmp/
+*.tmp
+
+# Dockerfile itself is usually fine to copy
