@@ -9,24 +9,22 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8082
+          issuer-uri: http://${AUTH_SERVICE_NAME}:8080
 
   cloud:
     gateway:
       routes:
-#        - id: lesson-service
-#          uri: http://localhost:8081
-#          predicates:
-#            - Path=/content/**
-#
-#        - id: translate-service
-#          uri: http://localhost:8084
-#          predicates:
-#            - Path=/translate/**
-
-        - id: test-endpoint
-          uri: http://localhost:8080  # API Gateway itself
+        - id: content-service
+          uri: http://${CONTENT_SERVICE_NAME}:8080
           predicates:
-            - Path=/gateway/test/**   # path exposed externally
-          filters:
-            - StripPrefix=2            # remove /gateway/test, route to /test/hello
+            - Path=/content/**
+
+        - id: translate-service
+          uri: http://${TRANSLATION_SERVICE_NAME}:8080
+          predicates:
+            - Path=/translate/**
+
+        - id: file-upload-service
+          uri: http://${FILE_UPLOAD_SERVICE_NAME}:8080
+          predicates:
+              - Path=/files/**
