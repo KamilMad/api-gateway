@@ -1,15 +1,6 @@
-server:
-  port: 8080
-
 spring:
   application:
     name: api-gateway
-
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://${AUTH_SERVICE_NAME}:8080
 
   cloud:
     gateway:
@@ -17,14 +8,33 @@ spring:
         - id: content-service
           uri: http://${CONTENT_SERVICE_NAME}:8080
           predicates:
-            - Path=/content/**
+            - Path=/lessons/**
+          filters:
+            - TokenRelay=
+            - RemoveRequestHeader=Cookie
 
         - id: translate-service
           uri: http://${TRANSLATION_SERVICE_NAME}:8080
           predicates:
-            - Path=/translate/**
+            - Path=/translations/**, /ai/**
+          filters:
+            - TokenRelay=
+            - RemoveRequestHeader=Cookie
 
-        - id: file-upload-service
-          uri: http://${FILE_UPLOAD_SERVICE_NAME}:8080
-          predicates:
-              - Path=/files/**
+  security:
+    oauth2:
+      client:
+        provider:
+          auth-server:
+            issuer-uri: ${SPRING_SECURITY_OAUTH2_JWT_ISSUER_URI}
+        registration:
+          api-gateway:
+            provider: auth-server
+            client-id: api-gateway
+            client-secret: ${CLIENT_SECRET}
+            client-authentication-method: client_secret_basic
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:8081/login/oauth2/code/api-gateway"
+            scope:
+              - openid
+              - profile
