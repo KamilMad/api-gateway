@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFF Lesson Manager & Translator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <!-- 1. Create New Lesson -->
+    <div class="card">
+        <h2>Create New Lesson</h2>
+        <input type="file" id="lessonFile" accept=".txt">
+        <button class="btn btn-primary" onclick="createLesson()">Upload & Create</button>
+        <p id="uploadStatus" class="status-text"></p>
+    </div>
+
+    <!-- 2. My Lessons -->
+    <div class="card">
+        <h2>My Lessons</h2>
+        <input type="text" id="searchLesson" placeholder="Search lessons..." oninput="filterLessons()">
+        <div id="lessonList" class="lesson-list">
+            <p class="status-text">Click refresh to see your lessons...</p>
+        </div>
+        <button class="btn btn-secondary" onclick="loadLessons()">Refresh Lesson List</button>
+    </div>
+
+    <!-- 3. Lesson Content -->
+    <div class="card">
+        <h2>Lesson Content</h2>
+        <p>Selected ID: <strong id="currentLessonId">None</strong></p>
+
+        <div class="lesson-layout">
+            <div id="contentDisplay">Select a lesson to view its text content...</div>
+
+            <div id="translationBox">
+                <span class="translation-header">Translation:</span>
+                <span id="translatedText">Select a word or phrase to translate...</span>
+            </div>
+        </div>
+
+        <p id="wordCount"></p>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
